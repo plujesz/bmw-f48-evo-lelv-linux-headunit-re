@@ -12,15 +12,15 @@ There are 5 (or 6) mtdblocks that contain squashfs (basic FlyThings UI) system d
 All partitions besides data partition are mounted as ro, natually because they are squashfs.
 Data partition is rw partition and can be modified. 
 
-I haven't found the entry point to inject own software my modyfing the data partition, so modifying the UI data partition that can be re-flashed by the normal update was a safe, logical choice.
+I haven't found the entry point to inject own software by modyfing the data partition, so modifying the UI data partition that can be re-flashed by the normal update was a safe, logical choice.
 
 As mentioned earlier, it's a squashfs, so after unpacking it is possible to modify it.
 
 Later, I created an .sh file in place of a binary that was run at startup (e.g. blink), in it, it refrenced the original executable and executed my other main script in data partition (the rw partition that can be modified simply by adb).
 
-Next, the squashfs was rebuilt, padded[^1] to the original size of the block device, copied back device and flashed. 
+Next, the squashfs was rebuilt, padded[^1] to the original size of the block device, copied back to the device and flashed. 
 
-And that basically it, with your own script run on startup and it is easily modifable you can do whatever.
+And that's basically it, with your own script running on the startup, it's easy to modify the system, and do whatever you want.
 
 In summary:
 ```
@@ -35,7 +35,7 @@ Best way is to use the `busybox`. The CPU Arch is `armhf` with `musl libc`.
 ## Additional modifications
 
 ### Modify the "Home" Icon in CarPlay
-Simply change the png in /bin of the UI partition. Size 180x180px;
+Simply change the home.png from the `/bin` directory of the UI partition. Size: 180x180px.
 
 
 
