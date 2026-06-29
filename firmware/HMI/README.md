@@ -4,10 +4,11 @@ FlyThings UI custom update format. Contains the 'res' (AKA resources) partition.
 
 | Filename | Date | Comments |
 |---|---|---|
-| update.img.XX_XX_2025 | 2025 (TBD) | Broken carplay view (unusable in day mode, overbright) <br> Added custom brightness values for night and day mode <br> Originial filename UNKNOWN |
-| T113-01-02-20260309-01.img | 09.03.2026 | Fixed carplay issue <br> Oversaturated colors (usable but annoying)|
+| update.img.XX_XX_2025 | 2025 (TBD) | Default contrast value too high[^1] <br> Added custom brightness values for night and day mode <br> Originial filename UNKNOWN |
+| T113-01-02-20260309-01.img | 09.03.2026 | Default saturation value too high[^1] <br> Introduced Carplay lag (rewritten carplay video decoder) |
 |
 
+[^1]: see mods page
 ## OTA Update URLs
 ```
 # OTA Update Download URL
